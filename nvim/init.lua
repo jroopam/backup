@@ -65,6 +65,61 @@ vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
 vim.o.foldmethod = 'expr'
 
+-- Treesitter Highlight
+-- https://www.reddit.com/r/neovim/comments/1oxgrnx/enabling_treesitter_highlighting_if_its_installed/
+-- https://codeberg.org/dannyfritz/dotfiles/src/commit/fd3623617c4462a98d56608e18e9bcbe2beda562/mini/lua/utils/treesitter_enable.lua
+local function enable_treesitter(bufnr)
+	bufnr = bufnr or 0
+
+	local ft = vim.bo[bufnr].filetype
+	local lang = vim.treesitter.language.get_lang(ft)
+	if not lang then
+		return
+	end
+
+	-- No parser installed
+	if not pcall(vim.treesitter.language.add, lang) then
+		return
+	end
+
+    if pcall(vim.treesitter.query.get, lang, "highlights") then
+        if not pcall(vim.treesitter.start, bufnr) then
+            return
+        end
+    end
+
+	-- if pcall(vim.treesitter.query.get, lang, "indents") then
+	-- 	vim.bo.indentexpr =
+	-- 		"v:lua.require('nvim-treesitter').indentexpr()"
+	-- end
+
+	if pcall(vim.treesitter.query.get, lang, "folds") then
+		vim.wo.foldmethod = "expr"
+		vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+	end
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+    desc = "Enable Treesitter if parser exists",
+    callback = function(args)
+        enable_treesitter(args.buf)
+    end,
+})
+
+-- function install(filetype)
+-- 	local WAIT_TIME = 30 * 1000
+--
+-- 	require("nvim-treesitter").install(filetype):wait(WAIT_TIME)
+--
+-- 	-- Enable immediately if we're editing that filetype
+-- 	if vim.bo.filetype == filetype then
+-- 		enable_treesitter(0)
+-- 	end
+-- end
+----------------------------------------
+--- End
+----------------------------------------
+
 ---- Better Vertical Motions -------
 -- Ref: https://www.reddit.com/r/neovim/comments/1jk3r0n/found_a_comfortable_way_to_combine_jumping_and/?rdt=40859
 -- When you use normal <C-d> or <C-u>, it scrolls which is the cursor remains in the same position wrt window but the line number under the cursor changes

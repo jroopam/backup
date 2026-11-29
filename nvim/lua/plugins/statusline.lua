@@ -274,7 +274,7 @@ return {
                     show_duplicate_prefix = true, -- whether to show duplicate buffer prefix
                     persist_buffer_sort = true, -- whether or not custom sorted buffers should persist
                     move_wraps_at_ends = false, -- whether or not the move command "wraps" at the first or last position
-                    separator_style = 'slant',
+                    -- separator_style = 'slant',
                     always_show_bufferline = true,
                     hover = {
                         enabled = true,

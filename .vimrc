@@ -22,7 +22,7 @@ set wildmenu
 
 "autocmd TextChanged,TextChangedI <buffer> silent write
 "Need vim-gtk3 for the next line to work
-set clipboard+=unnamedplus
+"set clipboard+=unnamedplus
 set number relativenumber
 set whichwrap=lh
 let mapleader = " "
@@ -137,8 +137,8 @@ noremap <silent> <C-tab> :bnext<CR>
 noremap <silent> <C-s-tab> :bprevious<CR>
 
 "More ways to switch buffers
-map gn :bnext<cr>
-map gp :bprevious<cr>
+"map gn :bnext<cr>
+"map gp :bprevious<cr>
 "map gd :bdelete<cr>  
 "map <leader>n :bnext<cr>
 map <leader>p :bprevious<cr>

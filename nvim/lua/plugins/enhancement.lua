@@ -1,9 +1,3 @@
-function writeScope()
-    vim.cmd"ScopeSaveState"
-end
-function readScope()
-    vim.cmd"ScopeLoadState"
-end
 return {
     {
         'tiagovla/scope.nvim',
@@ -18,18 +12,16 @@ return {
         end
     },
     {
-        'nvim-mini/mini.sessions',
-        event = "VimEnter",
+        "rmagatti/auto-session",
+        lazy = false,
+
+        ---enables autocomplete for opts
+        ---@module "auto-session"
+        ---@type AutoSession.Config
         opts = {
-            hooks = {
-                -- Before successful action
-                pre = { read = nil, write = writeScope, delete = nil },
-                -- After successful action
-                post = { read = readScope, write = nil, delete = nil },
-            },
-            autoread = true,
-            autowrite = true,
-        }
+            suppressed_dirs = { "~/Projects", "~/Downloads", "/" },
+            -- log_level = 'debug',
+        },
     },
 --    { 'nvim-mini/mini.bufremove', version = false, config = true },
     {
@@ -81,8 +73,9 @@ return {
         'windwp/nvim-autopairs',
         lazy = true,
         event = "InsertEnter",
-        config = true,
-        map_cr = false
+        opts = {
+            map_cr = false,
+        }
         -- use opts = {} for passing setup options
         -- this is equivalent to setup({}) function
     },
